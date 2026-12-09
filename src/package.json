@@ -18,5 +18,9 @@
     "url": "https://github.com/Glecun"
   },
   "license": "MIT",
-  "packageManager": "yarn@4.17.1"
+  "packageManager": "yarn@4.17.1",
+  "resolutions": {
+    "tar": "8.0.0",
+    "node-gyp@npm:latest": "patch:node-gyp@npm%3A13.0.1#../.yarn/patches/node-gyp-npm-13.0.1-b64b93933d.patch"
+  }
 }

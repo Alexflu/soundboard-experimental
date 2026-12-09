@@ -15,7 +15,8 @@
     "start": "node -r @babel/register ./.erb/scripts/CheckPortInUse.js && cross-env NODE_ENV=development webpack serve --config ./.erb/configs/webpack.config.renderer.dev.babel.mjs",
     "start:main": "cross-env NODE_ENV=development electron -r ./.erb/scripts/BabelRegister ./src/main.dev.ts",
     "start:renderer": "cross-env NODE_ENV=development webpack serve --config ./.erb/configs/webpack.config.renderer.dev.babel.mjs",
-    "test": "jest"
+    "test": "jest",
+    "test:tar": "node .erb/scripts/VerifyTarCompatibility.cjs"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
@@ -275,6 +276,9 @@
     "braces": "3.0.3",
     "micromatch": "4.0.8",
     "@tootallnate/once": "2.0.1",
-    "uuid": "11.1.1"
+    "uuid": "11.1.1",
+    "node-gyp@npm:^12.2.0": "patch:node-gyp@npm%3A12.4.0#./.yarn/patches/node-gyp-npm-12.4.0-f7babd45bd.patch",
+    "node-gyp@npm:latest": "patch:node-gyp@npm%3A13.0.1#./.yarn/patches/node-gyp-npm-13.0.1-b64b93933d.patch",
+    "tar": "8.0.0"
   }
 }

@@ -65,6 +65,9 @@ jobs:
         if: steps.install.outcome == 'failure'
         run: exit 1
 
+      - name: Verify tar and native-build compatibility
+        run: yarn test:tar
+
       - name: Lint
         id: lint
         continue-on-error: true
