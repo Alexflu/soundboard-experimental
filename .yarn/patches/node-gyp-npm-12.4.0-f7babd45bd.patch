@@ -1,0 +1,15 @@
+diff --git a/lib/install.js b/lib/install.js
+index 3580cdd003b210dd1a93baa759c7cddb05e8c79d..7eaa438c33b7d6acc854759330172c7f59ea6b4c 100644
+--- a/lib/install.js
++++ b/lib/install.js
+@@ -231,7 +231,9 @@ async function install (gyp, argv) {
+                 contentShasums[filename] = checksum
+                 log.verbose('content checksum', filename, checksum)
+               }),
+-              tar.extract({
++              // tar 8 consumes an async iterable instead of a Node writable.
++              async source => tar.extract({
++                input: source,
+                 strip: 1,
+                 cwd: tarExtractDir,
+                 filter: isValid,
